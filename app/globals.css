@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+@theme {
+  --color-sand: #e6dfd2;
+  --color-cream: #f6f3ee;
+  --color-card: #fffcf8;
+  --color-ink: #1c1916;
+  --color-muted: #71695f;
+  --color-line: #e5ddd2;
+  --color-edge: #cfc6ba;
+  --color-teal: #1a6b58;
+  --color-teal-deep: #145446;
+  --color-teal-soft: #e5f3ed;
+  --color-green: #1f8f5a;
+  --color-green-soft: #e6f6ec;
+  --color-amber: #c9841a;
+  --color-amber-soft: #fbf1dc;
+  --color-coral: #e15b48;
+  --color-coral-soft: #fde8e3;
+  --color-night: #121110;
+  --color-night-raised: #1c1a18;
+  --color-night-card: #3a2422;
+  --font-sans: var(--font-nunito), "Nunito Sans", ui-sans-serif, sans-serif;
+  --font-serif: var(--font-fraunces), Fraunces, ui-serif, serif;
+}
+
+/*
+ * Dark theme. The server sets data-theme on <html> from the rehearse-theme cookie before the
+ * first paint, so there is no flash and no script is needed: "dark" always, "system" follows
+ * the phone's setting, "light" never. The night screens (recording, live) are dark in both.
+ */
+:root {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-sand: #0d0c0b;
+  --color-cream: #171513;
+  --color-card: #221f1c;
+  --color-ink: #f1ece5;
+  --color-muted: #aaa196;
+  --color-line: #36312c;
+  --color-edge: #4c463f;
+  --color-teal: #2a8f76;
+  --color-teal-deep: #217561;
+  --color-teal-soft: #163a31;
+  --color-green: #45b884;
+  --color-green-soft: #16301f;
+  --color-amber: #e3a443;
+  --color-amber-soft: #33270f;
+  --color-coral: #f07562;
+  --color-coral-soft: #3d1d18;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="system"] {
+    color-scheme: dark;
+    --color-sand: #0d0c0b;
+    --color-cream: #171513;
+    --color-card: #221f1c;
+    --color-ink: #f1ece5;
+    --color-muted: #aaa196;
+    --color-line: #36312c;
+    --color-edge: #4c463f;
+    --color-teal: #2a8f76;
+    --color-teal-deep: #217561;
+    --color-teal-soft: #163a31;
+    --color-green: #45b884;
+    --color-green-soft: #16301f;
+    --color-amber: #e3a443;
+    --color-amber-soft: #33270f;
+    --color-coral: #f07562;
+    --color-coral-soft: #3d1d18;
+  }
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background: var(--color-sand);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+button,
+a,
+input {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 2px;
+}
+
+@keyframes wave {
+  0%,
+  100% {
+    transform: scaleY(0.45);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.wave-bar {
+  transform-origin: center;
+  animation: wave 0.9s ease-in-out infinite;
+}
+
+/* "Opening…" placeholders stay invisible for a moment, so a fast load (or a cached account) never flashes them. */
+@keyframes appear-late {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.appear-late {
+  animation: appear-late 0.2s ease-out 0.6s both;
+}

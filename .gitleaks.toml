@@ -1,0 +1,6 @@
+title = "Rehearse gitleaks"
+
+[allowlist]
+paths = [
+  '''(^|/)\.env\.example$''',
+]
